@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Reportes - Dashboard Profesional</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        input[type="file"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            margin-left: 5px;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-small {
+            padding: 8px 16px; 
+            font-size: 12px;
+             min-width: 70px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .data-table th {
+            background: #f5f5f5;
+            color: #333;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #999;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"] {
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .actions-cell {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Sistema Profesional de Análisis y Reportes</h1>
+            <p class="subtitle">Recolecta, analiza y genera reportes con gráficos y estadísticas avanzadas</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- SECCIÓN 1: CARGAR DATOS -->
+            <div class="card">
+                <h2>📥 Cargar Información</h2>
+                
+                <div class="form-group">
+                    <label for="datasetName">Nombre del Dataset:</label>
+                    <input type="text" id="datasetName" placeholder="Ej: Ventas Q1 2026">
+                </div>
+
+                <div class="form-group">
+                    <label for="datasetType">Tipo de Datos:</label>
+                    <select id="datasetType">
+                        <option value="csv">CSV</option>
+                        <option value="json">JSON</option>
+                        <option value="manual">Ingreso Manual</option>
+                    </select>
+                </div>
+
+                <div id="csvInput" class="form-group">
+                    <label for="csvFile">Cargar archivo CSV:</label>
+                    <input type="file" id="csvFile" accept=".csv">
+                    <small style="color: #999; margin-top: 5px; display: block;">Formato: Columnas separadas por comas</small>
+                </div>
+
+                <div id="jsonInput" class="form-group" style="display: none;">
+                    <label for="jsonData">Datos JSON:</label>
+                    <textarea id="jsonData" rows="6" placeholder='[{"campo1": "valor1", "campo2": 100}]'></textarea>
+                </div>
+
+                <div id="manualInput" class="form-group" style="display: none;">
+                    <label>Ingreso Manual de Datos (JSON):</label>
+                    <textarea id="manualData" rows="8" placeholder='Pega datos en formato JSON aquí'></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="loadDataset()">📤 Cargar Dataset</button>
+
+                <h3 style="margin-top: 25px; margin-bottom: 15px; color: #333;">Datasets Cargados:</h3>
+                <table class="data-table" id="datasetsTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Registros</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- SECCIÓN 2: CONFIGURAR REPORTE -->
+            <div class="card">
+                <h2>⚙️ Configurar Reporte</h2>
+
+                <div class="form-group">
+                    <label for="reportTitle">Título del Reporte:</label>
+                    <input type="text" id="reportTitle" placeholder="Ej: Análisis de Ventas Mensuales">
+                </div>
+
+                <div class="form-group">
+                    <label for="selectedDataset">Dataset a Analizar:</label>
+                    <select id="selectedDataset">
+                        <option value="">-- Selecciona un dataset --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Incluir en Reporte:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="includeStats" checked>
+                            <label for="includeStats" style="margin: 0;">Estadísticas</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="includeCharts" checked>
+                            <label for="includeCharts" style="margin: 0;">Gráficos</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="chartType">Tipo de Gráfico:</label>
+                    <select id="chartType">
+                        <option value="bar">Barras</option>
+                        <option value="line">Líneas</option>
+                        <option value="pie">Pie</option>
+                        <option value="doughnut">Doughnut</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fieldsToAnalyze">Campos a Analizar (separados por coma):</label>
+                    <input type="text" id="fieldsToAnalyze" placeholder="Ej: ventas, cantidad, precio">
+                </div>
+
+                <div class="form-group">
+                    <label>Parámetros del Agente:</label>
+                    <textarea id="agentConfig" rows="4" placeholder='{"precision": "alta", "detalle": "completo", "formato": "profesional"}'></textarea>
+                </div>
+
+                <button class="btn btn-primary" onclick="generateReport()">📈 Generar Reporte</button>
+                <button class="btn btn-secondary" onclick="exportToPDF()">📄 Exportar a PDF</button>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3: VISTA PREVIA Y RESULTADOS -->
+        <div class="card">
+            <h2>📊 Análisis y Vista Previa</h2>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('preview')">Vista Previa</button>
+                <button class="tab-btn" onclick="switchTab('stats')">Estadísticas</button>
+                <button class="tab-btn" onclick="switchTab('chart')">Gráficos</button>
+                <button class="tab-btn" onclick="switchTab('reports')">Reportes Generados</button>
+            </div>
+
+            <!-- Preview Tab -->
+            <div id="preview" class="tab-content active">
+                <p style="color: #999; margin-bottom: 20px;">Selecciona un dataset para ver una vista previa de los datos.</p>
+                <table class="data-table" id="previewTable">
+                    <thead>
+                        <tr>
+                            <th>Columna 1</th>
+                            <th>Columna 2</th>
+                            <th>Columna 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="3" style="text-align: center; color: #999;">No hay datos</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Stats Tab -->
+            <div id="stats" class="tab-content">
+                <div id="statsContent" style="color: #999;">Genera un reporte para ver estadísticas.</div>
+            </div>
+
+            <!-- Chart Tab -->
+            <div id="chart" class="tab-content">
+                <div class="chart-container">
+                    <canvas id="previewChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports" class="tab-content">
+                <table class="data-table" id="reportsTable">
+                    <thead>
+                        <tr>
+                            <th>Título</th>
+                            <th>Dataset</th>
+                            <th>Registros</th>
+                            <th>Generado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: #999;">No hay reportes generados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; color: white;">
+            <p>Sistema de Reportes Profesional © 2026</p>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000';
+        let currentDatasets = [];
+        let currentReports = [];
+        let currentChart = null;
+
+        // ==================== API CON MANEJO DE ERRORES ====================
+        async function apiCall(url, options = {}) {
+    try {
+        const response = await fetch(url, {
+            ...options,
+            headers: { 'Content-Type': 'application/json', ...options.headers }
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+            throw new Error(data.error || `Error ${response.status}`);
+        }
+        
+        return data;
+    } catch (error) {
+        showAlert(`❌ Error: ${error.message}`, 'error');
+        throw error;
+    }
+}
+        // ==================== GESTIÓN DE TABS ====================
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // ==================== CARGAR DATASET ====================
+        document.getElementById('datasetType').addEventListener('change', function() {
+            document.getElementById('csvInput').style.display = this.value === 'csv' ? 'block' : 'none';
+            document.getElementById('jsonInput').style.display = this.value === 'json' ? 'block' : 'none';
+            document.getElementById('manualInput').style.display = this.value === 'manual' ? 'block' : 'none';
+        });
+
+        function parseCSV(csvText) {
+            const lines = csvText.trim().split('\n');
+            if (lines.length < 2) throw new Error('CSV vacío o inválido');
+            
+            const headers = lines[0].split(',').map(h => h.trim());
+            const data = [];
+
+            for (let i = 1; i < lines.length; i++) {
+                const values = lines[i].split(',').map(v => v.trim());
+                if (values.length !== headers.length) {
+                    throw new Error(`Línea ${i + 1} tiene ${values.length} columnas, se esperaban ${headers.length}`);
+                }
+                const obj = {};
+                headers.forEach((header, idx) => {
+                    obj[header] = isNaN(values[idx]) ? values[idx] : parseFloat(values[idx]);
+                });
+                data.push(obj);
+            }
+            return data;
+        }
+
+        async function loadDataset() {
+            const name = document.getElementById('datasetName').value;
+            const type = document.getElementById('datasetType').value;
+
+            if (!name.trim()) {
+                alert('Por favor, ingresa un nombre para el dataset');
+                return;
+            }
+
+            let data = [];
+
+            try {
+                if (type === 'csv') {
+                    const file = document.getElementById('csvFile').files[0];
+                    if (!file) {
+                        alert('Por favor, selecciona un archivo CSV');
+                        return;
+                    }
+                    const text = await file.text();
+                    data = parseCSV(text);
+                } else if (type === 'json') {
+                    const jsonText = document.getElementById('jsonData').value;
+                    if (!jsonText.trim()) {
+                        alert('Por favor, ingresa datos JSON');
+                        return;
+                    }
+                    data = JSON.parse(jsonText);
+                } else if (type === 'manual') {
+                    const manualText = document.getElementById('manualData').value;
+                    if (!manualText.trim()) {
+                        alert('Por favor, ingresa datos');
+                        return;
+                    }
+                    data = JSON.parse(manualText);
+                }
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    alert('Datos inválidos o vacíos');
+                    return;
+                }
+
+                const result = await apiCall(`${API_URL}/api/data/upload`, {
+                    method: 'POST',
+                    body: JSON.stringify({ name, data, type })
+                });
+
+                currentDatasets.push(result.dataset);
+                updateDatasetsList();
+                updateDatasetSelects();
+
+                // Limpiar formulario
+                document.getElementById('datasetName').value = '';
+                document.getElementById('csvFile').value = '';
+                document.getElementById('jsonData').value = '';
+                document.getElementById('manualData').value = '';
+
+                showAlert(`✅ Dataset "${name}" cargado exitosamente con ${result.dataset.recordCount} registros`, 'success');
+            } catch (error) {
+                console.error('Error cargando dataset:', error);
+            }
+        }
+
+        // ==================== ELIMINAR DATASET (NUEVO) ====================
+       async function deleteDataset(id) {
+    if (!confirm('¿Estás seguro de eliminar este dataset?')) {
+        return;
+    }
+    
+    try {
+        await apiCall(`${API_URL}/api/data/${id}`, {
+            method: 'DELETE'
+        });
+        
+        // Recargar lista desde el servidor
+        await loadInitialData();
+        
+        showAlert('🗑️ Dataset eliminado permanentemente', 'success');
+    } catch (error) {
+        console.error('Error eliminando:', error);
+    }
+}
+
+        function updateDatasetSelects() {
+            const select = document.getElementById('selectedDataset');
+            select.innerHTML = '<option value="">-- Selecciona un dataset --</option>' +
+                currentDatasets.map(ds => `<option value="${ds.id}">${ds.name}</option>`).join('');
+        }
+
+        // ==================== PREVIEW DE DATOS ====================
+        async function previewDataset(datasetId) {
+            const dataset = currentDatasets.find(d => d.id === datasetId);
+            if (!dataset) return;
+
+            const data = dataset.data;
+            const headers = Object.keys(data[0] || {});
+            const rows = data.slice(0, 10);
+
+            const table = document.getElementById('previewTable');
+            table.innerHTML = `
+                <thead>
+                    <tr>
+                        ${headers.map(h => `<th>${h}</th>`).join('')}
+                    </tr>
+                </thead>
+                <tbody>
+                    ${rows.map(row => `
+                        <tr>
+                            ${headers.map(h => `<td>${row[h] !== undefined ? row[h] : ''}</td>`).join('')}
+                        </tr>
+                    `).join('')}
+                </tbody>
+            `;
+
+            switchTab('preview');
+        }
+
+        // ==================== GENERAR REPORTE ====================
+        async function generateReport() {
+            const title = document.getElementById('reportTitle').value;
+            const datasetId = parseInt(document.getElementById('selectedDataset').value);
+            const fields = document.getElementById('fieldsToAnalyze').value.split(',').map(f => f.trim()).filter(f => f);
+            const includeStats = document.getElementById('includeStats').checked;
+            const includeCharts = document.getElementById('includeCharts').checked;
+            const chartType = document.getElementById('chartType').value;
+
+            let agentConfig = {};
+            try {
+                const configText = document.getElementById('agentConfig').value;
+                if (configText.trim()) {
+                    agentConfig = JSON.parse(configText);
+                }
+            } catch (e) {
+                showAlert('⚠️ Configuración del agente inválida. Usando configuración por defecto.', 'error');
+                return;
+            }
+
+            if (!title.trim() || !datasetId) {
+                alert('Por favor, completa el título y selecciona un dataset');
+                return;
+            }
+
+            if (fields.length === 0) {
+                alert('Por favor, especifica al menos un campo para analizar');
+                return;
+            }
+
+            try {
+                const result = await apiCall(`${API_URL}/api/report/generate`, {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        title,
+                        datasetId,
+                        fields,
+                        includeStatistics: includeStats,
+                        includeCharts,
+                        chartType,
+                        agentConfig
+                    })
+                });
+
+                currentReports.push(result.report);
+                updateReportsList();
+                displayStats(result.report);
+                displayChart(result.report);
+
+                showAlert('✅ Reporte generado exitosamente', 'success');
+            } catch (error) {
+                console.error('Error generando reporte:', error);
+            }
+        }
+
+        function displayStats(report) {
+            const statsContent = document.getElementById('statsContent');
+            let html = '<div class="stats-grid">';
+
+               const data = report.data;
+    
+    
+    const numericFields = report.fields.filter(field => {
+        const values = data.map(r => parseFloat(r[field])).filter(v => !isNaN(v));
+        if (values.length === 0) return false;
+        const allLookLikeYears = values.every(v => v >= 1900 && v <= 2100);
+        const allSameValue = values.every(v => v === values[0]);
+        return !allLookLikeYears && !allSameValue;
+    });
+    
+    if (numericFields.length === 0) {
+        statsContent.innerHTML = '<p style="color: #999;">No hay campos numéricos válidos para analizar (se filtraron fechas).</p>';
+        switchTab('stats');
+        return;
+    }
+    
+    numericFields.forEach(field => {
+            });
+
+            html += '</div>';
+            statsContent.innerHTML = html;
+            switchTab('stats');
+        }
+
+        function displayChart(report) {
+            const ctx = document.getElementById('previewChart');
+            if (!ctx) return;
+            
+            // DESTRUIR GRÁFICO ANTERIOR (evita fuga de memoria)
+            if (currentChart) {
+                currentChart.destroy();
+                currentChart = null;
+            }
+            
+            const context = ctx.getContext('2d');
+            const field = report.fields[0];
+            
+            if (!field) {
+                console.log('Sin campos para graficar');
+                return;
+            }
+
+            const data = report.data;
+            const values = data.map(r => {
+                const val = r[field];
+                return typeof val === 'string' ? parseFloat(val) : val;
+            }).filter(v => !isNaN(v));
+
+            if (values.length === 0) {
+                console.log('Sin datos numéricos');
+                return;
+            }
+
+            try {
+                currentChart = new Chart(context, {
+                    type: report.chartType || 'bar',
+                    data: {
+                        labels: data.map((_, i) => `Dato ${i + 1}`),
+                        datasets: [{
+                            label: field,
+                            data: values,
+                            backgroundColor: 'rgba(102, 126, 234, 0.6)',
+                            borderColor: 'rgb(102, 126, 234)',
+                            borderWidth: 2,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: true,
+                                position: 'top'
+                            },
+                            title: {
+                                display: true,
+                                text: `Gráfico de ${field}`,
+                                font: { size: 16 }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+
+                switchTab('chart');
+            } catch (error) {
+                console.error('Error creando gráfico:', error);
+                showAlert('❌ Error al crear gráfico', 'error');
+            }
+        }
+
+        // ==================== EXPORTAR PDF ====================
+        async function exportToPDF() {
+            if (currentReports.length === 0) {
+                alert('Por favor, genera un reporte primero');
+                return;
+            }
+
+            const report = currentReports[currentReports.length - 1];
+
+            try {
+                const result = await apiCall(`${API_URL}/api/report/export-pdf`, {
+                    method: 'POST',
+                    body: JSON.stringify({ reportId: report.id })
+                });
+
+                window.open(`${API_URL}${result.path}`, '_blank');
+                showAlert('📄 PDF generado y descargado', 'success');
+            } catch (error) {
+                console.error('Error exportando PDF:', error);
+            }
+        }
+
+        function updateReportsList() {
+            const tbody = document.querySelector('#reportsTable tbody');
+            
+            if (currentReports.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: #999;">No hay reportes generados</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = currentReports.map(r => `
+                <tr>
+                    <td>${r.title}</td>
+                    <td>${r.datasetName}</td>
+                    <td>${r.data.length}</td>
+                    <td>${new Date(r.generatedAt).toLocaleString('es-CO')}</td>
+                    <td>
+                        <button class="btn btn-secondary btn-small" onclick="downloadReportPDF(${r.id})">Descargar</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function downloadReportPDF(reportId) {
+            const report = currentReports.find(r => r.id === reportId);
+            if (!report) return;
+
+            try {
+                const result = await apiCall(`${API_URL}/api/report/export-pdf`, {
+                    method: 'POST',
+                    body: JSON.stringify({ reportId })
+                });
+                
+        const link = document.createElement('a');
+        link.href = `${API_URL}${result.path}`;
+        link.download = result.filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        
+        showAlert('📥 Descargando PDF...', 'success');
+            } catch (error) {
+                console.error('Error descargando PDF:', error);
+            }
+        }
+
+        // ==================== UTILIDADES ====================
+        async function analyzeDataset(datasetId) {
+            const dataset = currentDatasets.find(d => d.id === datasetId);
+            if (!dataset) return;
+
+            const fields = Object.keys(dataset.data[0] || {});
+            const numericFields = fields.filter(f => {
+                const vals = dataset.data.map(r => parseFloat(r[f])).filter(v => !isNaN(v));
+                return vals.length > 0;
+            });
+
+            document.getElementById('fieldsToAnalyze').value = numericFields.join(', ');
+            document.getElementById('reportTitle').value = `Análisis de ${dataset.name}`;
+            document.getElementById('selectedDataset').value = datasetId;
+            
+            showAlert(`🔍 Campos numéricos detectados: ${numericFields.join(', ')}`, 'info');
+        }
+
+        function showAlert(message, type) {
+            // Remover alertas anteriores
+            document.querySelectorAll('.alert').forEach(el => el.remove());
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+
+            const header = document.querySelector('header');
+            header.insertAdjacentElement('afterend', alertDiv);
+
+            setTimeout(() => alertDiv.remove(), 4000);
+        }
+
+        // Cargar datos al iniciar
+        async function loadInitialData() {
+            try {
+                const datasets = await apiCall(`${API_URL}/api/data/list`);
+                currentDatasets = datasets;
+                updateDatasetsList();
+                updateDatasetSelects();
+            } catch (error) {
+                console.log('Servidor no disponible o error de conexión');
+            }
+        }
+
+        // Iniciar
+        loadInitialData();
+        
+        // Auto-refresh cada 30 segundos (opcional, menos agresivo que 5 segundos)
+        setInterval(loadInitialData, 30000);
+    </script>
+</body>
+</html>

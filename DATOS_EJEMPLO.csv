@@ -1,0 +1,21 @@
+fecha,producto,cantidad,precio,total,categoria,vendedor
+2026-01-01,Laptop HP,2,1200000,2400000,Electrónica,Juan
+2026-01-02,Mouse Logitech,15,50000,750000,Accesorios,María
+2026-01-03,Monitor LG 24",4,400000,1600000,Electrónica,Juan
+2026-01-04,Teclado Mecánico,8,150000,1200000,Accesorios,Carlos
+2026-01-05,Webcam Full HD,3,80000,240000,Accesorios,María
+2026-01-06,Disco SSD 500GB,10,120000,1200000,Almacenamiento,Juan
+2026-01-07,Ram DDR4 8GB,12,180000,2160000,Componentes,Carlos
+2026-01-08,Audífonos Sony,5,320000,1600000,Accesorios,María
+2026-01-09,Mousepad Grande,20,35000,700000,Accesorios,Juan
+2026-01-10,Adaptador HDMI,25,40000,1000000,Accesorios,Carlos
+2026-01-11,Laptop Dell XPS,1,2500000,2500000,Electrónica,María
+2026-01-12,Cable USB-C,30,25000,750000,Accesorios,Juan
+2026-01-13,Hub USB 7 puertos,6,200000,1200000,Accesorios,Carlos
+2026-01-14,Batería Externa 20000mAh,9,180000,1620000,Accesorios,María
+2026-01-15,Protector Pantalla,40,15000,600000,Accesorios,Juan
+2026-01-16,Soporte Laptop,12,85000,1020000,Accesorios,Carlos
+2026-01-17,Mochila Laptop,8,250000,2000000,Accesorios,María
+2026-01-18,Funda Laptop,14,95000,1330000,Accesorios,Juan
+2026-01-19,Cable HDMI Premium,18,55000,990000,Accesorios,Carlos
+2026-01-20,Ventilador USB,11,65000,715000,Accesorios,María

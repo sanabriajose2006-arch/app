@@ -1,0 +1,36 @@
+{
+  "name": "nombre_apellido_final_aplicaciones1",
+  "version": "1.0.0",
+  "description": "Sistema Profesional de Análisis y Reportes - Recolecta, analiza y genera reportes con gráficos y dashboards",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "echo \"Sistema listo para usar\" && exit 0"
+  },
+  "keywords": [
+    "reportes",
+    "análisis",
+    "datos",
+    "estadísticas",
+    "gráficos",
+    "PDF"
+  ],
+  "author": "Tu Nombre",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {
+    "autotable": "^1.0.0",
+    "axios": "^1.14.0",
+    "better-sqlite3": "^12.8.0",
+    "body-parser": "^2.2.2",
+    "chart.js": "^4.5.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1",
+    "jspdf": "^4.2.1",
+    "pdfkit": "^0.18.0"
+  }
+}
